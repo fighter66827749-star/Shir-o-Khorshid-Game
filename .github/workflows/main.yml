@@ -1,0 +1,27 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build APK with Godot
+        uses: firebelley/godot-export@v6
+        with:
+          godot-version: 4.3
+          export-type: Android
+          export-package: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shir-o-Khorshid-APK
+          path: build/**/*.apk
